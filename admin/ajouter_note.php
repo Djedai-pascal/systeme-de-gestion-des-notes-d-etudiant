@@ -23,15 +23,15 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $sql = "INSERT INTO NOTE (Matricule_Etudiant, Code_UE, Note_Valeur, Type_Eval) VALUES (?, ?, ?, ?)";
         $stmt = $pdo->prepare($sql);
         $stmt->execute([$mat, $ue, $note, $type]);
-        $message = "<p style='color:green;'>La note a été enregistrée avec succès !</p>";
+        $message = "<p style='color: var(--yellow-trans);'>La note a été enregistrée avec succès !</p>";
     } catch (Exception $e) {
-        $message = "<p style='color:red;'>Erreur : Vérifiez que le matricule et l'UE existent.</p>";
+        $message = "<p style='color: var(--blue-trans);'>Erreur : Vérifiez que le matricule et l'UE existent.</p>";
     }
 }
 ?>
 
-<div style="max-width: 600px; margin: 20px auto; background: white; padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.1);">
-    <h2 style="color: #003366;">SAISIE D'UNE NOUVELLE NOTE</h2>
+<div style="max-width: 600px; margin: 20px auto; background: var(--white); padding: 25px; border-radius: 10px; box-shadow: 0 4px 6px rgba(0,0,0,0.04);">
+    <h2 style="color: var(--blue-trans);">SAISIE D'UNE NOUVELLE NOTE</h2>
     <?php echo $message; ?>
 
     <form method="POST">
@@ -45,19 +45,19 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <input type="number" step="0.25" name="note" min="0" max="20" required style="width:100%; padding:10px; margin:10px 0;">
 
         <label>Type d'évaluation :</label>
-        <select name="type_eval" style="width:100%; padding:10px; margin:10px 0;">
+        <select name="type_eval" style="width:100%; padding:10px; margin:10px 0; border: 1px solid var(--blue-muted);">
             <option value="CC">Contrôle Continu</option>
             <option value="Examen">Examen</option>
             <option value="Rattrapage">Rattrapage</option>
         </select>
 
-        <button type="submit" style="width:100%; padding:12px; background: #28a745; color: white; border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px;">
+        <button type="submit" style="width:100%; padding:12px; background: var(--yellow-trans); color: var(--white); border: none; border-radius: 5px; cursor: pointer; font-weight: bold; margin-top: 10px;">
             Enregistrer en Base de Données
         </button>
     </form>
     
     <hr style="margin: 20px 0;">
-    <a href="../logout.php" style="color: #dc3545; font-weight: bold; text-decoration: none;">❌ Déconnexion</a>
+    <a href="../logout.php" style="color: var(--blue-trans); font-weight: bold; text-decoration: none;">❌ Déconnexion</a>
 </div>
 
 <?php include('../includes/footer.php'); ?>
