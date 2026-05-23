@@ -25,11 +25,11 @@ if (!empty($mat)) {
 
         if ($resultats) {
             echo "<div style='padding: 20px;'>";
-            echo "<h2 style='color: #003366;'>Bulletin de : " . $resultats[0]['Prenom'] . " " . $resultats[0]['Nom'] . "</h2>";
+            echo "<h2 style='color: var(--blue-trans);'>Bulletin de : " . $resultats[0]['Prenom'] . " " . $resultats[0]['Nom'] . "</h2>";
             echo "<p>Matricule : <strong>$mat</strong></p>";
             
-            echo "<table border='1' style='width:100%; border-collapse: collapse; margin-top: 20px; background: white;'>
-                    <thead style='background: #003366; color: white;'>
+                echo "<table border='1' style='width:100%; border-collapse: collapse; margin-top: 20px; background: var(--white);'>
+                    <thead style='background: var(--blue-trans); color: var(--white);'>
                         <tr>
                             <th style='padding: 10px;'>Matière</th>
                             <th>Type</th>
@@ -43,24 +43,24 @@ if (!empty($mat)) {
 
             foreach ($resultats as $ligne) {
                 echo "<tr>
-                        <td style='padding: 10px; border: 1px solid #ddd;'>{$ligne['Intitule_UE']}</td>
-                        <td style='text-align: center; border: 1px solid #ddd;'>{$ligne['Type_Eval']}</td>
-                        <td style='text-align: center; border: 1px solid #ddd; font-weight: bold;'>{$ligne['Note_Valeur']}</td>
+                        <td style='padding: 10px; border: 1px solid var(--blue-muted);'>{$ligne['Intitule_UE']}</td>
+                        <td style='text-align: center; border: 1px solid var(--blue-muted);'>{$ligne['Type_Eval']}</td>
+                        <td style='text-align: center; border: 1px solid var(--blue-muted); font-weight: bold;'>{$ligne['Note_Valeur']}</td>
                       </tr>";
                 $somme += $ligne['Note_Valeur'];
                 $nb_notes++;
             }
             
             $moyenne = $somme / $nb_notes;
-            $couleur_moyenne = ($moyenne >= 10) ? "green" : "red";
+            $couleur_moyenne = ($moyenne >= 10) ? 'var(--yellow-trans)' : 'var(--blue-trans)';
 
             echo "</tbody></table>";
-            echo "<div style='margin-top: 20px; padding: 15px; background: #f9f9f9; border-left: 5px solid $couleur_moyenne;'>";
+            echo "<div style='margin-top: 20px; padding: 15px; background: var(--white); border-left: 5px solid $couleur_moyenne;'>";
             echo "<h3>Moyenne Générale : <span style='color: $couleur_moyenne;'>" . number_format($moyenne, 2) . " / 20</span></h3>";
             echo "</div></div>";
             
         } else {
-            echo "<p style='color: red; text-align: center; margin-top: 50px;'>Désolé, aucun résultat trouvé pour le matricule <strong>$mat</strong>.</p>";
+            echo "<p style='color: var(--blue-trans); text-align: center; margin-top: 50px;'>Désolé, aucun résultat trouvé pour le matricule <strong>$mat</strong>.</p>";
         }
     } catch (Exception $e) {
         echo "Erreur lors de la récupération des données : " . $e->getMessage();
@@ -71,7 +71,7 @@ if (!empty($mat)) {
 ?>
 
 <div style="text-align: center; margin-top: 30px;">
-    <a href="index.php" style="text-decoration: none; color: #003366; font-weight: bold;">← Retour à la recherche</a>
+    <a href="index.php" style="text-decoration: none; color: var(--blue-trans); font-weight: bold;">← Retour à la recherche</a>
 </div>
 
 <?php include('includes/footer.php'); ?>

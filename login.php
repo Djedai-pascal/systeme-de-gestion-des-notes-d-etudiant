@@ -29,10 +29,10 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
 }
 ?>
 
-<div style="max-width: 400px; margin: 50px auto; padding: 20px; background: white; border-radius: 8px; border: 1px solid #ddd;">
-    <h2 style="text-align: center; color: #003366;">Connexion Admin</h2>
+<div style="max-width: 400px; margin: 50px auto; padding: 20px; background: var(--white); border-radius: 8px; border: 1px solid var(--blue-muted);">
+    <h2 style="text-align: center; color: var(--blue-trans);">Connexion Admin</h2>
     
-    <?php if($erreur) echo "<p style='color:red; text-align:center;'>$erreur</p>"; ?>
+    <?php if($erreur) echo "<p style='color: var(--blue-trans); text-align:center;'>$erreur</p>"; ?>
 
     <form method="POST">
         <label>Identifiant :</label>
@@ -41,7 +41,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         <label>Mot de passe :</label>
         <input type="password" name="password" required style="width: 100%; padding: 10px; margin: 10px 0;">
         
-        <button type="submit" style="width: 100%; padding: 10px; background: #003366; color: white; border: none; cursor: pointer;">
+        <button type="submit" style="width: 100%; padding: 10px; background: var(--blue-trans); color: var(--white); border: none; cursor: pointer;">
             Se connecter
         </button>
     </form>
